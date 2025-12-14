@@ -940,51 +940,49 @@ elif analysis_type == "SET Visual Grid":
     st.subheader("🔄 הצגת כל הסטים")
     
     if st.checkbox("הצג את כל הסטים בתצוגה מקוצרת", value=True):
-        # Create a compact view of all SETs matching lotto form layout
-        cols_per_row = 4
+        # Create a compact view of all SETs in a single HTML container
         set_names = list(sets_info.keys())
         
-        for row_start in range(0, len(set_names), cols_per_row):
-            cols = st.columns(cols_per_row)
-            for i, col in enumerate(cols):
-                set_idx = row_start + i
-                if set_idx < len(set_names):
-                    set_name = set_names[set_idx]
-                    set_nums = set(sets_info[set_name])
-                    with col:
-                        st.markdown(f"**{set_name}** ({len(set_nums)} מספרים)")
-                        # Mini grid using CSS Grid for perfect alignment
-                        mini_html = "<div style='background:#ffe6e6;border:2px solid #cc0000;border-radius:5px;padding:5px;'>"
-                        mini_html += "<div style='display:grid;grid-template-columns:repeat(10,18px);gap:2px;'>"
-                        
-                        # Row 1: Header (spans 3 cols) + 1-7
-                        mini_html += f"<div style='grid-column:span 3;background:#cc0000;color:white;font-size:8px;display:flex;align-items:center;justify-content:center;border-radius:2px;height:18px;'>{set_name}</div>"
-                        for num in range(1, 8):
-                            bg = "#1E88E5" if num in set_nums else "#fff5f5"
-                            txt = "white" if num in set_nums else "#cc0000"
-                            mini_html += f"<div style='width:18px;height:18px;background:{bg};color:{txt};font-size:9px;display:flex;align-items:center;justify-content:center;border-radius:2px;border:1px solid #cc9999;'>{num}</div>"
-                        
-                        # Row 2: 8-17
-                        for num in range(8, 18):
-                            bg = "#1E88E5" if num in set_nums else "#fff5f5"
-                            txt = "white" if num in set_nums else "#cc0000"
-                            mini_html += f"<div style='width:18px;height:18px;background:{bg};color:{txt};font-size:9px;display:flex;align-items:center;justify-content:center;border-radius:2px;border:1px solid #cc9999;'>{num}</div>"
-                        
-                        # Row 3: 18-27
-                        for num in range(18, 28):
-                            bg = "#1E88E5" if num in set_nums else "#fff5f5"
-                            txt = "white" if num in set_nums else "#cc0000"
-                            mini_html += f"<div style='width:18px;height:18px;background:{bg};color:{txt};font-size:9px;display:flex;align-items:center;justify-content:center;border-radius:2px;border:1px solid #cc9999;'>{num}</div>"
-                        
-                        # Row 4: 28-37
-                        for num in range(28, 38):
-                            bg = "#1E88E5" if num in set_nums else "#fff5f5"
-                            txt = "white" if num in set_nums else "#cc0000"
-                            mini_html += f"<div style='width:18px;height:18px;background:{bg};color:{txt};font-size:9px;display:flex;align-items:center;justify-content:center;border-radius:2px;border:1px solid #cc9999;'>{num}</div>"
-                        
-                        mini_html += "</div></div>"
-                        st.markdown(mini_html, unsafe_allow_html=True)
-                        st.markdown("")
+        # Build all SETs in one HTML block with CSS Grid
+        all_sets_html = "<div style='display:grid;grid-template-columns:repeat(4,auto);gap:8px;justify-content:start;'>"
+        
+        for set_name in set_names:
+            set_nums = set(sets_info[set_name])
+            
+            # Each SET container
+            all_sets_html += f"<div style='background:#ffe6e6;border:2px solid #cc0000;border-radius:5px;padding:4px;width:fit-content;'>"
+            all_sets_html += f"<div style='font-size:10px;font-weight:bold;margin-bottom:2px;'>{set_name} ({len(set_nums)})</div>"
+            all_sets_html += "<div style='display:grid;grid-template-columns:repeat(10,18px);gap:2px;'>"
+            
+            # Row 1: Header (spans 3 cols) + 1-7
+            all_sets_html += f"<div style='grid-column:span 3;background:#cc0000;color:white;font-size:8px;display:flex;align-items:center;justify-content:center;border-radius:2px;height:18px;'>{set_name}</div>"
+            for num in range(1, 8):
+                bg = "#1E88E5" if num in set_nums else "#fff5f5"
+                txt = "white" if num in set_nums else "#cc0000"
+                all_sets_html += f"<div style='width:18px;height:18px;background:{bg};color:{txt};font-size:9px;display:flex;align-items:center;justify-content:center;border-radius:2px;border:1px solid #cc9999;'>{num}</div>"
+            
+            # Row 2: 8-17
+            for num in range(8, 18):
+                bg = "#1E88E5" if num in set_nums else "#fff5f5"
+                txt = "white" if num in set_nums else "#cc0000"
+                all_sets_html += f"<div style='width:18px;height:18px;background:{bg};color:{txt};font-size:9px;display:flex;align-items:center;justify-content:center;border-radius:2px;border:1px solid #cc9999;'>{num}</div>"
+            
+            # Row 3: 18-27
+            for num in range(18, 28):
+                bg = "#1E88E5" if num in set_nums else "#fff5f5"
+                txt = "white" if num in set_nums else "#cc0000"
+                all_sets_html += f"<div style='width:18px;height:18px;background:{bg};color:{txt};font-size:9px;display:flex;align-items:center;justify-content:center;border-radius:2px;border:1px solid #cc9999;'>{num}</div>"
+            
+            # Row 4: 28-37
+            for num in range(28, 38):
+                bg = "#1E88E5" if num in set_nums else "#fff5f5"
+                txt = "white" if num in set_nums else "#cc0000"
+                all_sets_html += f"<div style='width:18px;height:18px;background:{bg};color:{txt};font-size:9px;display:flex;align-items:center;justify-content:center;border-radius:2px;border:1px solid #cc9999;'>{num}</div>"
+            
+            all_sets_html += "</div></div>"
+        
+        all_sets_html += "</div>"
+        st.markdown(all_sets_html, unsafe_allow_html=True)
 
 # Footer
 st.divider()
