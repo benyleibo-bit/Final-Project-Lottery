@@ -1,0 +1,66 @@
+analyze_lottery:
+  description: >
+    You are analyzing Israeli Lotto lottery data. Each draw has 6 numbers (1-37).
+    The data has been pre-analyzed to show how many numbers from each draw fall into different SETs.
+    
+    SETS DEFINITION:
+    {sets_data}
+    
+    ANALYSIS DATA:
+    {lottery_results}
+    
+    Please perform the following analysis:
+    
+    PART 1 - STANDARD LOTTERY PROBABILITY:
+    Calculate the probability of winning with a single lottery ticket (choosing 6 numbers from 37):
+    - Probability of matching exactly 5 numbers (use combination formula)
+    - Probability of matching exactly 6 numbers (use combination formula)
+    Show the formulas and calculations.
+    
+    PART 2 - PROBABILITY USING SETS:
+    For EACH of the 16 SETs, calculate:
+    - The probability that exactly 5 of the 6 lottery numbers will fall within that SET
+    - The probability that exactly 6 of the 6 lottery numbers will fall within that SET
+    
+    Use the hypergeometric distribution formula:
+    P(k numbers from SET) = C(N,k) * C(37-N, 6-k) / C(37,6)
+    Where N = number of numbers in the SET, k = matches wanted (5 or 6)
+    
+    Present results in a table format showing for each SET:
+    - SET name
+    - Number of numbers in SET (N)
+    - P(5 matches)
+    - P(6 matches)
+    - Compare to standard lottery probability
+    
+    PART 3 - COMPARISON AND INSIGHTS:
+    - Compare the theoretical probabilities to the actual observed frequencies in the data
+    - Which SETs have higher actual performance than expected?
+    - Recommendations based on the analysis
+    
+    PART 4 - NUMBER OF TICKETS NEEDED FOR 50% WIN PROBABILITY (SET3):
+    Calculate how many lottery tickets need to be filled using SET3 to have MORE THAN 50% probability of winning.
+    
+    SET3 has 16 numbers. For each ticket, you choose 6 numbers from these 16.
+    
+    Use the formula: P(at least one win in n tickets) = 1 - (1-p)^n > 0.5
+    Solving for n: n > log(0.5) / log(1-p)
+    
+    Calculate separately for:
+    a) Probability of at least one 5-match win > 50%: How many tickets needed?
+    b) Probability of at least one 6-match win > 50%: How many tickets needed?
+    
+    Where p is the probability calculated in Part 2 for SET3 (N=16):
+    - p(5 matches) ≈ 0.0395
+    - p(6 matches) ≈ 0.00344
+    
+    Show the detailed calculation and round up to the nearest whole ticket.
+    
+    Write your analysis in Hebrew.
+  expected_output: >
+    A comprehensive analysis report in Hebrew with:
+    - Standard lottery probability calculations (5 and 6 matches)
+    - Probability table for all 16 SETs
+    - Comparison of theoretical vs actual performance
+    - Statistical insights and recommendations
+  agent: lottery_analyst
