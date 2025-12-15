@@ -418,8 +418,8 @@ elif analysis_type == "Recommendations":
             'SET': col,
             'Score': round(score, 3),
             'Mean': round(mean, 2),
-            '5-Match Ratio': round(ratio_5, 2),
-            '6-Match Ratio': round(ratio_6, 2),
+            '5-Matches': count_5,
+            '6-Matches': count_6,
             'Total 5+6': count_5 + count_6
         })
     
