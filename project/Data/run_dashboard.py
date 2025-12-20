@@ -20,15 +20,20 @@ def get_script_dir():
         return Path(__file__).parent
 
 def find_python():
-    """Find Python executable"""
-    # Try to find python in PATH
-    python_path = shutil.which("python")
-    if python_path:
-        return python_path
-    
-    # Try common locations on Windows
-    common_paths = [
+    """Find Python executable - prefer Anaconda which has all packages"""
+    # Try Anaconda first (has all required packages)
+    anaconda_paths = [
         r"C:\Users\user\anaconda3\python.exe",
+        os.path.expanduser(r"~\anaconda3\python.exe"),
+        os.path.expanduser(r"~\Anaconda3\python.exe"),
+    ]
+    
+    for path in anaconda_paths:
+        if os.path.exists(path):
+            return path
+    
+    # Fallback to other Python installations
+    common_paths = [
         r"C:\Python313\python.exe",
         r"C:\Python312\python.exe",
         r"C:\Python311\python.exe",
@@ -38,6 +43,11 @@ def find_python():
     for path in common_paths:
         if os.path.exists(path):
             return path
+    
+    # Last resort - use PATH
+    python_path = shutil.which("python")
+    if python_path:
+        return python_path
     
     return None
 
